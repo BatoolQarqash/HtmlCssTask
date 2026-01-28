@@ -1,0 +1,321 @@
+/* ============ GLOBAL ============ */
+*{ box-sizing: border-box; }
+
+body{
+  margin: 10px;
+  font: 14px/1.4 Arial, sans-serif;      /* shorthand font */
+  background: aliceblue;                 /* shorthand background */
+}
+
+/* ============ HERO ============ */
+.hero{
+  min-height: 70vh;
+  padding: 20px;
+  position: relative;
+  background: url("./images/bg.png") center/cover no-repeat; /* shorthand background */
+}
+
+/* Overlay (dark layer above image) */
+.hero::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 1;
+  pointer-events: none;                       /* allows clicking through overlay */
+}
+
+/* ============ NAVBAR ============ */
+.navbar{
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px 0;
+
+  position: relative;
+  z-index: 2;                            /* above overlay */
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Center navigation links */
+.top{
+  display: flex;
+  gap: 28px;
+}
+
+.top a{
+  text-decoration: none;
+  color: antiquewhite;
+  font-size: 15px;
+  opacity: .95;
+}
+.top a:hover{ opacity: 1; }
+
+/* Right side area */
+.right{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Icons / logo */
+.search-icon{
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  filter: brightness(0) invert(1);       /* make SVG white if needed */
+}
+
+.sakina-logo{
+  width: 80px;
+  height: auto;
+  cursor: pointer;
+  filter: brightness(0) invert(1);       /* make logo white if SVG in img */
+}
+
+/* Language link */
+.language-link{
+  display: inline-block;
+  text-decoration: none;
+  color: antiquewhite;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Account button (background icon) */
+.create-account-button{
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: url("icons/services-white-bg.svg") center/18px no-repeat; /* shorthand */
+}
+
+/* Plan button */
+.plan-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;                   /* prevents line break */
+
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 4px;
+
+  text-decoration: none;
+  color: #fff;
+  font-size: 14px;
+
+  background: rgba(209,144,4,.18);
+}
+
+.plan-btn img{
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+/* ============ HERO CONTENT (TITLE + SEARCH) ============ */
+.hero-content{
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 140px 0 40px;
+
+  position: relative;
+  z-index: 2;                            /* above overlay */
+}
+
+.hero-title{
+  margin: 0 0 22px;
+  color: #fff;
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* Search box under title */
+.hero-search{
+  width: 455px;
+  height: 64px;
+  padding: 0 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 6px;
+  background: rgba(255,255,255,.15);
+}
+
+.hero-search img{
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.hero-search input{
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+
+  color: #fff;
+  font-size: 14px;
+}
+
+.hero-search input::placeholder{
+  color: rgba(255,255,255,.8);
+}
+
+/* ============ SHARED SECTION CONTAINER ============ */
+.section-inner{
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============ FEATURES SECTION ============ */
+.features{
+  background: #fff;
+  padding: 70px 0;
+}
+
+.section-head{ margin: 0 0 36px; }
+
+.section-title{
+  margin: 0;
+  font-size: 34px;
+  font-weight: 500;
+  color: #1a2a3a;
+}
+
+.section-title span{ color: #b8925a; }   /* gold word */
+
+.section-subtitle{
+  margin: 10px 0 0;
+  color: #556;
+  font-size: 14px;
+}
+
+.cards{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.card{ padding-top: 10px; }
+
+.card-icon{
+  width: 28px;
+  height: 28px;
+  margin: 0 0 14px;
+}
+
+.card-title{
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  color: #1a2a3a;
+}
+
+.card-text{
+  margin: 0;
+  color: #566;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================
+   NEXT STOP SECTION (Grid)
+========================= */
+
+.next-section{
+  background: #fff;
+  padding: 70px 0;
+}
+
+/* 6 cards grid: 3 columns, 2 rows */
+.dest-grid{
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Destination card */
+.dest-card{
+  height: 257px;                    /* like your Figma */
+  border-radius: 2px;               /* small radius like design */
+  overflow: hidden;
+  text-decoration: none;
+
+  /* Background image */
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+
+/* =========================
+   Button (View Destinations)
+========================= */
+
+.dest-actions{
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;  /* push button to the right */
+}
+
+/* Button style */
+.dest-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  border: 1px solid #b8925a;   /* gold border */
+  border-radius: 2px;
+
+  text-decoration: none;
+  color: #b8925a;
+  font-size: 13px;
+  background: transparent;
+}
+
+/* Arrow icon size (24x24 from Figma) */
+.dest-btn img{
+  width: 24px;
+  height: 24px;
+}
+/*book section */
+.book-section{
+  background: #F4F6F6;
+  padding: 70px 0;
+}
+
+/* ============ FOOTER ============ */
+.footer{
+  padding: 22px 0;
+  background: #fff;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+
+.footer p{
+  margin: 0;
+  color: #566;
+  font-size: 13px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px){
+  .top{ display: none; }
+  .hero-title{ font-size: 34px; }
+  .hero-search{ width: 100%; max-width: 360px; }
+  .cards, .grid-3{ grid-template-columns: 1fr; }
+}
